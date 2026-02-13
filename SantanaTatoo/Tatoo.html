@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santana Tattoo Studio | Tatuagem Profissional em Diamantina/MG</title>
+    
+    <!-- SEO -->
+    <meta name="description" content="Santana Tattoo Studio - Estúdio premium de tatuagem artística em Diamantina/MG. Tatuagens realistas, tradicionais, geométricas e lettering com Dácio Santana. Agendamento online.">
+    <meta name="keywords" content="tatuagem, tattoo, Dácio Santana, Diamantina, MG, tatuador, estúdio de tatuagem, realismo, tradicional, geométrico, lettering, agendamento online">
+    <meta name="author" content="Santana Tattoo Studio">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#8b0000">
+    <meta property="og:title" content="Santana Tattoo Studio | Tatuagem Profissional">
+    <meta property="og:description" content="Arte na pele com excelência em cada traço. Tatuagens personalizadas em Diamantina/MG.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://santanatattoo.com">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="config/manifest.json">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="icons/icon-192x192.svg">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.svg">
+    
+    <!-- Fontes e Ícones -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Estilos Principais -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+        <p style="margin-top: 20px; color: var(--ouro);">Carregando Santana Tattoo Studio...</p>
+    </div>
+
+    <!-- Botão Mobile -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Abrir menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Botão Voltar ao Topo -->
+    <button class="btn-topo" id="btnTopo" aria-label="Voltar ao topo">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Aplicativo -->
+    <div class="app">
+        <!-- Menu Lateral Expansível -->
+        <aside class="menu" id="menu" aria-label="Menu principal">
+            <div class="menu-cabecalho">
+                <div class="logo">
+                    <div class="logo-icone" role="img" aria-label="Logo Santana Tattoo">
+                        <i class="fas fa-cross"></i>
+                    </div>
+                    <div class="logo-texto">SANTANA TATTOO</div>
+                    <div class="logo-subtitulo">Studio Artístico</div>
+                </div>
+            </div>
+            
+            <nav class="menu-navegacao" aria-label="Navegação principal">
+                <ul class="menu-lista">
+                    <li class="menu-item">
+                        <a href="#inicio" class="menu-link ativo" data-secao="inicio" aria-current="page">
+                            <i class="fas fa-home menu-icone"></i>
+                            <span class="menu-texto">Início</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#sobre" class="menu-link" data-secao="sobre">
+                            <i class="fas fa-user-tie menu-icone"></i>
+                            <span class="menu-texto">Profissional</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#galeria" class="menu-link" data-secao="galeria">
+                            <i class="fas fa-images menu-icone"></i>
+                            <span class="menu-texto">Catálogo</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#depoimentos" class="menu-link" data-secao="depoimentos">
+                            <i class="fas fa-comments menu-icone"></i>
+                            <span class="menu-texto">Depoimentos</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#contato" class="menu-link" data-secao="contato">
+                            <i class="fas fa-phone-alt menu-icone"></i>
+                            <span class="menu-texto">Contato</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="menu-rodape">
+                <button class="botao-whatsapp-menu" id="whatsappMenuBtn" aria-label="Abrir WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="conteudo" id="conteudo">
+            <!-- Seção Início -->
+            <section id="inicio" class="secao ativo" aria-labelledby="titulo-inicio">
+                <div class="secao-interna">
+                    <div class="hero">
+                        <h1 id="titulo-inicio" class="fade-in-up">ARTE NA PELE<br><span>EXCELÊNCIA</span> EM CADA TRAÇO</h1>
+                        <p>No Santana Tattoo Studio, cada obra é uma expressão única de arte corporal. Combinamos técnica milenar com inovação contemporânea para transformar suas ideias em tatuagens que contam histórias.</p>
+                        <div class="hero-buttons">
+                            <button class="botao botao-ouro" data-secao="sobre" aria-label="Conhecer o artista">
+                                <i class="fas fa-arrow-right"></i> Conheça o Artista
+                            </button>
+                            <button class="botao botao-outline" data-secao="galeria" aria-label="Ver portfólio">
+                                <i class="fas fa-images"></i> Ver Portfólio
+                            </button>
+                            <button class="botao botao-whatsapp" id="whatsappHeroBtn" aria-label="Falar no WhatsApp">
+                                <i class="fab fa-whatsapp"></i> Agendar Agora
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Sobre -->
+            <section id="sobre" class="secao" aria-labelledby="titulo-sobre">
+                <div class="secao-interna">
+                    <h2 id="titulo-sobre" class="titulo-secao">Dácio Santana</h2>
+                    <p class="text-center" style="max-width: 600px; margin: 0 auto 40px; color: var(--cinza);">
+                        Artista Tatuador com mais de 15 anos de experiência no mercado da tatuagem artística em Diamantina/MG.
+                    </p>
+                    
+                    <div class="sobre-grid">
+                        <div class="foto-artista">
+                            <img src="assets/Imagens/Dácio Santana.jpg" alt="Dácio Santana - Artista Tatuador" loading="lazy" width="500" height="500">
+                            <div class="badge-experiencia">
+                                <h3>15+</h3>
+                                <p>Anos de Experiência</p>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <p>Formado em Belas Artes, Dácio Santana dedica sua carreira à arte corporal desde 2008. Sua abordagem única combina técnicas tradicionais com inovação contemporânea, criando tatuagens que são verdadeiras obras de arte.</p>
+                            <p>Especializado em <strong>realismo, tatuagens tradicionais, geométricas e lettering</strong>, cada projeto é desenvolvido em colaboração direta com o cliente, garantindo que cada peça reflita perfeitamente a personalidade e história de quem a carrega na pele.</p>
+                            <p><em>"Minha missão é transformar ideias em arte permanente, com precisão técnica e sensibilidade artística. Cada tatuagem é uma jornada única que tenho a honra de acompanhar."</em> - Dácio Santana</p>
+                            
+                            <div class="habilidades-grid">
+                                <div class="habilidade-item">
+                                    <i class="fas fa-paint-brush"></i>
+                                    <h4>Realismo</h4>
+                                    <p style="margin: 0; font-size: 0.9rem;">Retratos e detalhes impressionantes</p>
+                                </div>
+                                <div class="habilidade-item">
+                                    <i class="fas fa-drafting-compass"></i>
+                                    <h4>Geométrico</h4>
+                                    <p style="margin: 0; font-size: 0.9rem;">Padrões precisos e simétricos</p>
+                                </div>
+                                <div class="habilidade-item">
+                                    <i class="fas fa-feather-alt"></i>
+                                    <h4>Lettering</h4>
+                                    <p style="margin: 0; font-size: 0.9rem;">Caligrafia e tipografia artística</p>
+                                </div>
+                                <div class="habilidade-item">
+                                    <i class="fas fa-palette"></i>
+                                    <h4>Tradicional</h4>
+                                    <p style="margin: 0; font-size: 0.9rem;">Estilo clássico e atemporal</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Galeria -->
+            <section id="galeria" class="secao" aria-labelledby="titulo-galeria">
+                <div class="secao-interna">
+                    <div class="galeria-cabecalho">
+                        <h2 id="titulo-galeria" class="titulo-secao">Catálogo de Tatuagens</h2>
+                        <div class="filtros-galeria" id="filtrosGaleria">
+                            <button class="filtro-btn ativo" data-filtro="todas">Todas</button>
+                            <button class="filtro-btn" data-filtro="realismo">Realismo</button>
+                            <button class="filtro-btn" data-filtro="tradicional">Tradicional</button>
+                            <button class="filtro-btn" data-filtro="geometrico">Geométrico</button>
+                            <button class="filtro-btn" data-filtro="lettering">Lettering</button>
+                        </div>
+                    </div>
+                    
+                    <div class="grid-galeria" id="gridGaleria">
+                        <!-- Galeria será carregada via JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Depoimentos -->
+            <section id="depoimentos" class="secao" aria-labelledby="titulo-depoimentos">
+                <div class="secao-interna">
+                    <h2 id="titulo-depoimentos" class="titulo-secao">Depoimentos</h2>
+                    <p class="text-center" style="max-width: 600px; margin: 0 auto 40px; color: var(--cinza);">
+                        O que nossos clientes dizem sobre a experiência no Santana Tattoo Studio
+                    </p>
+                    
+                    <div class="depoimentos-slider">
+                        <div class="depoimento-slide" id="depoimentoSlide">
+                            <!-- Depoimentos serão carregados via JavaScript -->
+                        </div>
+                        
+                        <div class="slider-controls">
+                            <button class="slider-btn" id="prevDepoimento" aria-label="Depoimento anterior">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="slider-btn" id="nextDepoimento" aria-label="Próximo depoimento">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Contato -->
+            <section id="contato" class="secao" aria-labelledby="titulo-contato">
+                <div class="secao-interna">
+                    <h2 id="titulo-contato" class="titulo-secao">Entre em Contato</h2>
+                    <p class="text-center" style="max-width: 600px; margin: 0 auto 40px; color: var(--cinza);">
+                        Escolha a melhor forma de falar conosco e tirar sua tatuagem do papel
+                    </p>
+                    
+                    <div class="grid-contato">
+                        <div class="cartao-contato">
+                            <h3 style="margin-bottom: 20px;">Formas de Contato</h3>
+                            <div class="metodos-contato">
+                                <a href="https://wa.me/5538998264503?text=Olá Dácio! Gostaria de informações sobre tatuagem." target="_blank" class="metodo-contato whatsapp" rel="noopener noreferrer" aria-label="Contato por WhatsApp">
+                                    <div class="metodo-icone">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </div>
+                                    <div>
+                                        <h4>WhatsApp</h4>
+                                        <p>Atendimento rápido e direto</p>
+                                    </div>
+                                </a>
+                                
+                                <a href="https://www.instagram.com/santana_tatt0/" target="_blank" class="metodo-contato instagram" rel="noopener noreferrer" aria-label="Contato por Instagram">
+                                    <div class="metodo-icone">
+                                        <i class="fab fa-instagram"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Instagram</h4>
+                                        <p>Acompanhe nosso trabalho</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="cartao-contato">
+                            <h3 style="margin-bottom: 20px;">Informações do Estúdio</h3>
+                            <div class="info-estudio">
+                                <div class="info-item">
+                                    <div class="info-icone">
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <strong>Telefone/WhatsApp</strong>
+                                        <p>(38) 99826-4503</p>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-icone">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <strong>Horário de Atendimento</strong>
+                                        <p>Segunda a Sexta: 10h às 19h</p>
+                                        <p>Sábado: 10h às 14h (com agendamento)</p>
+                                    </div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-icone">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div>
+                                        <strong>Localização</strong>
+                                        <p>Rua Cariacica, 35, Bairro Zé Ninguém, Diamantina - MG</p>
+                                        <a href="https://maps.google.com/?q=Rua+Cariacica+35+Bairro+Zé+Ninguém+Diamantina+MG" target="_blank" rel="noopener noreferrer" style="color: var(--ouro); font-size: 0.9rem; text-decoration: underline;">Ver no Google Maps</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Chatbot Completo -->
+    <div class="chatbot-lateral">
+        <div class="chatbot-window" id="chatbotWindow" role="dialog" aria-label="Chat de atendimento">
+            <div class="chatbot-header">
+                <div class="chatbot-avatar" role="img" aria-label="Avatar do assistente">
+                    D
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 5px;">Assistente Inteligente</h4>
+                    <div class="chatbot-status">Online • Santana Tattoo Studio</div>
+                </div>
+            </div>
+            
+            <div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite">
+                <!-- Mensagens serão adicionadas aqui -->
+            </div>
+            
+            <div class="chatbot-input-container">
+                <div class="chatbot-input-interno">
+                    <input type="text" id="chatbotInput" placeholder="Digite sua mensagem ou escolha uma opção..." aria-label="Digite sua mensagem">
+                    <button id="chatbotSend" aria-label="Enviar mensagem">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chatbot-aba" id="chatbotAba" aria-label="Abrir chat de atendimento">
+            <i class="fas fa-comment"></i>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+            <div class="rodape-grid">
+                <div>
+                    <div class="rodape-logo">SANTANA TATTOO</div>
+                    <p class="rodape-descricao">Estúdio profissional de tatuagem artística com foco em excelência técnica e atendimento personalizado.</p>
+                    <div class="rodape-social">
+                        <a href="https://www.instagram.com/santana_tatt0/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/5538998264503" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="rodape-title">Links Rápidos</h4>
+                    <ul class="rodape-links">
+                        <li><a href="#inicio" class="nav-link" data-secao="inicio"><i class="fas fa-chevron-right"></i> Início</a></li>
+                        <li><a href="#sobre" class="nav-link" data-secao="sobre"><i class="fas fa-chevron-right"></i> Profissional</a></li>
+                        <li><a href="#galeria" class="nav-link" data-secao="galeria"><i class="fas fa-chevron-right"></i> Catálogo</a></li>
+                        <li><a href="#depoimentos" class="nav-link" data-secao="depoimentos"><i class="fas fa-chevron-right"></i> Depoimentos</a></li>
+                        <li><a href="#contato" class="nav-link" data-secao="contato"><i class="fas fa-chevron-right"></i> Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="rodape-title">Contato</h4>
+                    <ul class="rodape-contato">
+                        <li><i class="fas fa-phone"></i> (38) 99826-4503</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Rua Cariacica, 35 - Diamantina/MG</li>
+                        <li><i class="fas fa-clock"></i> Seg-Sex: 10h-19h</li>
+                        <li><i class="fas fa-envelope"></i> contato@santanatattoo.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © <span id="anoAtual">2024</span> Santana Tattoo Studio. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Principal -->
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,867 @@
+<!-- JavaScript Otimizado -->
+    <script>
+        // ========== CONFIGURAÇÕES INICIAIS ==========
+        const config = {
+            debug: false,
+            lazyLoad: true,
+            animations: true,
+            preloaderDelay: 2000,
+            toastDuration: 3000
+        };
+
+        // ========== CACHE DE ELEMENTOS ==========
+        const elements = {
+            // Preloader
+            preloader: document.getElementById('preloader'),
+            preloaderProgress: document.querySelector('.preloader-progress-bar'),
+            
+            // Navegação
+            menu: document.getElementById('menu'),
+            mobileMenuToggle: document.getElementById('mobileMenuToggle'),
+            mobileMenuOverlay: document.getElementById('mobileMenuOverlay'),
+            headerFixo: document.getElementById('headerFixo'),
+            
+            // Seções
+            secoes: document.querySelectorAll('.secao'),
+            menuLinks: document.querySelectorAll('.menu-link'),
+            
+            // Galeria
+            gridGaleria: document.getElementById('gridGaleria'),
+            filtrosGaleria: document.getElementById('filtrosGaleria'),
+            
+            // Lightbox
+            lightbox: document.getElementById('lightbox'),
+            lightboxImage: document.getElementById('lightboxImage'),
+            lightboxClose: document.getElementById('lightboxClose'),
+            
+            // Depoimentos
+            depoimentoSlide: document.getElementById('depoimentoSlide'),
+            prevDepoimento: document.getElementById('prevDepoimento'),
+            nextDepoimento: document.getElementById('nextDepoimento'),
+            
+            // Chatbot
+            chatbotToggle: document.getElementById('chatbotToggle'),
+            chatbotWindow: document.getElementById('chatbotWindow'),
+            chatbotMessages: document.getElementById('chatbotMessages'),
+            chatbotInput: document.getElementById('chatbotInput'),
+            chatbotSend: document.getElementById('chatbotSend'),
+            
+            // Botões
+            abrirChatbotContato: document.getElementById('abrirChatbotContato'),
+            whatsappMenuBtn: document.getElementById('whatsappMenuBtn'),
+            verPortfolioBtn: document.getElementById('verPortfolioBtn'),
+            
+            // Utilitários
+            backToTop: document.getElementById('backToTop'),
+            toast: document.getElementById('toast'),
+            toastMessage: document.getElementById('toastMessage')
+        };
+
+        // ========== ESTADO DO APLICATIVO ==========
+        const state = {
+            secaoAtual: 'inicio',
+            carregamentoCompleto: false,
+            preloaderProgress: 0,
+            lightboxAberto: false,
+            depoimentoAtual: 0,
+            chatbotState: {
+                passoAtual: 0,
+                servicoSelecionado: null,
+                dadosUsuario: {}
+            },
+            imagensCarregadas: 0,
+            totalImagens: 0,
+            chatbotAberto: false
+        };
+
+        // ========== DADOS DO SISTEMA ==========
+        const dados = {
+            tatuagens: [
+                { id: 1, categoria: 'realismo', titulo: 'Realismo Animal', descricao: 'Leão em preto e cinza', preco: 1200, popular: true },
+                { id: 2, categoria: 'tradicional', titulo: 'Tradicional Naval', descricao: 'Âncora com rosas', preco: 800, popular: false },
+                { id: 3, categoria: 'geometrico', titulo: 'Geométrico Mandala', descricao: 'Padrões simétricos', preco: 1500, popular: true },
+                { id: 4, categoria: 'lettering', titulo: 'Lettering Inspiracional', descricao: 'Frase em caligrafia', preco: 600, popular: false },
+                { id: 5, categoria: 'tradicional', titulo: 'Floral Tradicional', descricao: 'Rosa com espinhos', preco: 900, popular: true },
+                { id: 6, categoria: 'realismo', titulo: 'Retrato Realista', descricao: 'Retrato em preto e cinza', preco: 2000, popular: true },
+                { id: 7, categoria: 'geometrico', titulo: 'Geométrico Tribal', descricao: 'Padrões tribais', preco: 1300, popular: false },
+                { id: 8, categoria: 'realismo', titulo: 'Realismo Flores', descricao: 'Flores coloridas', preco: 1100, popular: false },
+                { id: 9, categoria: 'lettering', titulo: 'Lettering Script', descricao: 'Caligrafia cursiva', preco: 700, popular: true }
+            ],
+            
+            imagensTatuagens: {
+                realismo: [
+                    { url: 'https://images.unsplash.com/photo-1553501833-ee8c0c443b03?q=80&w=1974&auto=format&fit=crop', titulo: 'Realismo Animal - Leão', descricao: 'Tatuagem realista de leão em preto e cinza' },
+                    { url: 'https://images.unsplash.com/photo-1611432579683-bc10c2d61681?q=80&w=1974&auto=format&fit=crop', titulo: 'Retrato Realista', descricao: 'Retrato em preto e cinza com sombras' },
+                    { url: 'https://images.unsplash.com/photo-1586290874409-eec0e00a8c4d?q=80&w=1974&auto=format&fit=crop', titulo: 'Flores Realistas', descricao: 'Flores coloridas com detalhes realistas' }
+                ],
+                tradicional: [
+                    { url: 'https://images.unsplash.com/photo-1611432579699-484f7990b127?q=80&w=2070&auto=format&fit=crop', titulo: 'Tradicional Naval', descricao: 'Âncora com rosas e fitas' },
+                    { url: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=1974&auto=format&fit=crop', titulo: 'Floral Tradicional', descricao: 'Rosa com espinhos e folhas' },
+                    { url: 'https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=1974&auto=format&fit=crop', titulo: 'Águia Tradicional', descricao: 'Águia com bandeira e elementos tradicionais' }
+                ],
+                geometrico: [
+                    { url: 'https://images.unsplash.com/photo-1556228575427-c5d63c06f1c5?q=80&w=1974&auto=format&fit=crop', titulo: 'Mandala Geométrica', descricao: 'Padrões simétricos e geométricos' },
+                    { url: 'https://images.unsplash.com/photo-1562346903-9b0c464b8e8a?q=80&w=1974&auto=format&fit=crop', titulo: 'Geométrico Tribal', descricao: 'Padrões tribais geométricos' },
+                    { url: 'https://images.unsplash.com/photo-1558645887-1d30b94e4d1d?q=80&w=1974&auto=format&fit=crop', titulo: 'Geométrico Abstrato', descricao: 'Formas abstratas geométricas' }
+                ],
+                lettering: [
+                    { url: 'https://images.unsplash.com/photo-1547841241-57a4c5c7c525?q=80&w=1974&auto=format&fit=crop', titulo: 'Lettering Inspiracional', descricao: 'Frase em caligrafia artística' },
+                    { url: 'https://images.unsplash.com/photo-1576402187878-974f70c890a5?q=80&w=1974&auto=format&fit=crop', titulo: 'Lettering Script', descricao: 'Caligrafia cursiva e elegante' },
+                    { url: 'https://images.unsplash.com/photo-1569514003978-fb2287c4cb1b?q=80&w=1974&auto=format&fit=crop', titulo: 'Lettering Gótico', descricao: 'Fonte gótica com detalhes' }
+                ]
+            },
+            
+            servicosTatuagem: [
+                { 
+                    id: 1, 
+                    nome: "Tatuagem Pequena", 
+                    descricao: "Até 10cm. Ideal para símbolos, datas e pequenos desenhos.", 
+                    preco: 299.90, 
+                    tempo: "2-3 horas",
+                    imagem: "https://images.unsplash.com/photo-1576402187878-974f70c890a5?q=80&w=2070&auto=format&fit=crop",
+                    categoria: "tradicional"
+                },
+                { 
+                    id: 2, 
+                    nome: "Tatuagem Média", 
+                    descricao: "10cm a 20cm. Perfeita para desenhos mais detalhados.", 
+                    preco: 499.90, 
+                    tempo: "4-5 horas",
+                    imagem: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=2070&auto=format&fit=crop",
+                    categoria: "realismo"
+                },
+                { 
+                    id: 3, 
+                    nome: "Tatuagem Grande", 
+                    descricao: "Acima de 20cm. Para quem quer uma arte completa.", 
+                    preco: 799.90, 
+                    tempo: "2-3 sessões",
+                    imagem: "https://images.unsplash.com/photo-1553501833-ee8c0c443b03?q=80&w=2074&auto=format&fit=crop",
+                    categoria: "realismo"
+                },
+                { 
+                    id: 4, 
+                    nome: "Cover-up", 
+                    descricao: "Transforme uma tatuagem antiga em uma nova arte.", 
+                    preco: 599.90, 
+                    tempo: "Consulta necessária",
+                    imagem: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=2074&auto=format&fit=crop",
+                    categoria: "tradicional"
+                },
+                { 
+                    id: 5, 
+                    nome: "Realismo", 
+                    descricao: "Tatuagens realistas com sombreamento e detalhes.", 
+                    preco: 999.90, 
+                    tempo: "Várias sessões",
+                    imagem: "https://images.unsplash.com/photo-1611432579699-484f7990b127?q=80&w=2070&auto=format&fit=crop",
+                    categoria: "realismo"
+                },
+                { 
+                    id: 6, 
+                    nome: "Old School", 
+                    descricao: "Estilo clássico com cores vibrantes e traços marcantes.", 
+                    preco: 649.90, 
+                    tempo: "4-6 horas",
+                    imagem: "https://images.unsplash.com/photo-1547841241-57a4c5c7c525?q=80&w=2074&auto=format&fit=crop",
+                    categoria: "tradicional"
+                }
+            ],
+            
+            depoimentos: [
+                {
+                    nome: "Maria Silva",
+                    avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?q=80&w=1887&auto=format&fit=crop",
+                    tipo: "Primeira tatuagem",
+                    texto: "Fiz minha primeira tatuagem com o Dácio e fiquei extremamente satisfeita! Profissionalismo, cuidado com os detalhes e um ambiente super limpo e organizado. Recomendo muito!",
+                    rating: 5
+                },
+                {
+                    nome: "João Santos",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1887&auto=format&fit=crop",
+                    tipo: "Tatuagem nas costas",
+                    texto: "Excelente trabalho! O Dácio capturou exatamente o que eu queria e transformou em uma obra de arte. Atendimento impecável e muita atenção aos detalhes. Já estou planejando a próxima!",
+                    rating: 5
+                },
+                {
+                    nome: "Carlos Oliveira",
+                    avatar: "https://images.unsplash.com/photo-1507591064344-4c6ce005-128?q=80&w=2070&auto=format&fit=crop",
+                    tipo: "Agendamento via Chatbot",
+                    texto: "O processo de agendamento pelo chatbot foi super simples! Escolhi o estilo, confirmei o valor e gerei o PIX. Em menos de 5 minutos minha tatuagem estava agendada!",
+                    rating: 5
+                },
+                {
+                    nome: "Ana Costa",
+                    avatar: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=2071&auto=format&fit=crop",
+                    tipo: "Cover-up",
+                    texto: "Transformei uma tatuagem antiga em uma obra de arte incrível! O Dácio foi super atencioso e o resultado superou todas as expectativas. Processo totalmente profissional!",
+                    rating: 5
+                }
+            ]
+        };
+
+        // ========== UTILITÁRIOS ==========
+        const utils = {
+            log: (msg, data = null) => {
+                if (config.debug) {
+                    console.log(`[Santana Tattoo] ${msg}`, data || '');
+                }
+            },
+            
+            showToast: (message, type = 'success') => {
+                elements.toastMessage.textContent = message;
+                elements.toast.classList.add('show');
+                
+                setTimeout(() => {
+                    elements.toast.classList.remove('show');
+                }, config.toastDuration);
+            },
+            
+            animateValue: (element, start, end, duration) => {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    element.innerHTML = Math.floor(progress * (end - start) + start);
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            },
+            
+            formatCurrency: (value) => {
+                return new Intl.NumberFormat('pt-BR', {
+                    style: 'currency',
+                    currency: 'BRL'
+                }).format(value);
+            },
+            
+            debounce: (func, wait) => {
+                let timeout;
+                return function executedFunction(...args) {
+                    const later = () => {
+                        clearTimeout(timeout);
+                        func(...args);
+                    };
+                    clearTimeout(timeout);
+                    timeout = setTimeout(later, wait);
+                };
+            }
+        };
+
+        // ========== PRELOADER ==========
+        const preloader = {
+            init: () => {
+                utils.log('Inicializando preloader');
+                
+                // Simular progresso
+                const progressInterval = setInterval(() => {
+                    state.preloaderProgress += Math.random() * 10;
+                    elements.preloaderProgress.style.width = `${state.preloaderProgress}%`;
+                    
+                    if (state.preloaderProgress >= 100) {
+                        clearInterval(progressInterval);
+                        preloader.complete();
+                    }
+                }, 100);
+            },
+            
+            complete: () => {
+                setTimeout(() => {
+                    elements.preloader.style.opacity = '0';
+                    elements.preloader.style.visibility = 'hidden';
+                    state.carregamentoCompleto = true;
+                    
+                    // Iniciar sistema principal
+                    main.init();
+                    
+                    utils.showToast('Site carregado com sucesso!');
+                }, 500);
+            }
+        };
+
+        // ========== SISTEMA DE NAVEGAÇÃO ==========
+        const navigation = {
+            init: () => {
+                utils.log('Inicializando navegação');
+                
+                // Eventos dos links do menu
+                elements.menuLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const secaoId = link.getAttribute('data-secao');
+                        navigation.navegarParaSecao(secaoId);
+                        navigation.fecharMenuMobile();
+                    });
+                });
+                
+                // Eventos dos botões de navegação
+                document.querySelectorAll('.nav-action').forEach(botao => {
+                    botao.addEventListener('click', function() {
+                        const secaoId = this.getAttribute('data-secao');
+                        navigation.navegarParaSecao(secaoId);
+                    });
+                });
+                
+                // Botão ver portfólio
+                if (elements.verPortfolioBtn) {
+                    elements.verPortfolioBtn.addEventListener('click', () => {
+                        navigation.navegarParaSecao('galeria');
+                    });
+                }
+                
+                // Botão WhatsApp do menu
+                if (elements.whatsappMenuBtn) {
+                    elements.whatsappMenuBtn.addEventListener('click', () => {
+                        window.open('https://wa.me/5538998264503?text=Olá Dácio! Gostaria de informações sobre tatuagem.', '_blank');
+                    });
+                }
+                
+                // Header fixo on scroll
+                window.addEventListener('scroll', utils.debounce(() => {
+                    if (window.scrollY > 100) {
+                        elements.headerFixo.classList.add('visible');
+                        elements.backToTop.classList.add('show');
+                    } else {
+                        elements.headerFixo.classList.remove('visible');
+                        elements.backToTop.classList.remove('show');
+                    }
+                }, 100));
+                
+                // Back to top
+                if (elements.backToTop) {
+                    elements.backToTop.addEventListener('click', () => {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+                
+                // Mobile menu toggle
+                if (elements.mobileMenuToggle) {
+                    elements.mobileMenuToggle.addEventListener('click', navigation.toggleMenuMobile);
+                }
+                
+                // Mobile menu overlay
+                if (elements.mobileMenuOverlay) {
+                    elements.mobileMenuOverlay.addEventListener('click', navigation.fecharMenuMobile);
+                }
+            },
+            
+            navegarParaSecao: (secaoId) => {
+                if (state.secaoAtual === secaoId) return;
+                
+                utils.log(`Navegando para seção: ${secaoId}`);
+                
+                // Atualizar menu ativo
+                elements.menuLinks.forEach(link => {
+                    link.classList.remove('ativo');
+                    if (link.getAttribute('data-secao') === secaoId) {
+                        link.classList.add('ativo');
+                    }
+                });
+                
+                // Atualizar header fixo
+                const headerLinks = elements.headerFixo.querySelectorAll('a');
+                headerLinks.forEach(link => {
+                    link.classList.remove('ativo');
+                    if (link.getAttribute('href') === `#${secaoId}`) {
+                        link.classList.add('ativo');
+                    }
+                });
+                
+                // Esconder seção atual
+                const secaoAtual = document.getElementById(state.secaoAtual);
+                if (secaoAtual) {
+                    secaoAtual.classList.remove('ativo');
+                }
+                
+                // Mostrar nova seção
+                const novaSecao = document.getElementById(secaoId);
+                if (novaSecao) {
+                    novaSecao.classList.add('ativo');
+                    state.secaoAtual = secaoId;
+                    
+                    // Rolar para o topo da seção
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    
+                    // Disparar eventos específicos da seção
+                    navigation.onSecaoChange(secaoId);
+                }
+            },
+            
+            onSecaoChange: (secaoId) => {
+                switch(secaoId) {
+                    case 'galeria':
+                        setTimeout(() => galeria.init(), 300);
+                        break;
+                    case 'depoimentos':
+                        setTimeout(() => depoimentos.init(), 300);
+                        break;
+                }
+            },
+            
+            toggleMenuMobile: () => {
+                elements.menu.classList.toggle('active');
+                elements.mobileMenuOverlay.classList.toggle('active');
+                elements.mobileMenuToggle.querySelector('i').classList.toggle('fa-bars');
+                elements.mobileMenuToggle.querySelector('i').classList.toggle('fa-times');
+            },
+            
+            fecharMenuMobile: () => {
+                if (window.innerWidth <= 992) {
+                    elements.menu.classList.remove('active');
+                    elements.mobileMenuOverlay.classList.remove('active');
+                    elements.mobileMenuToggle.querySelector('i').classList.remove('fa-times');
+                    elements.mobileMenuToggle.querySelector('i').classList.add('fa-bars');
+                }
+            }
+        };
+
+        // ========== GALERIA ==========
+        const galeria = {
+            init: () => {
+                utils.log('Inicializando galeria');
+                
+                // Renderizar galeria inicial
+                galeria.renderizarGaleria(dados.tatuagens);
+                
+                // Configurar filtros
+                galeria.configurarFiltros();
+                
+                // Configurar lightbox
+                galeria.configurarLightbox();
+            },
+            
+            renderizarGaleria: (tatuagensParaMostrar) => {
+                elements.gridGaleria.innerHTML = '';
+                state.totalImagens = tatuagensParaMostrar.length;
+                state.imagensCarregadas = 0;
+                
+                tatuagensParaMostrar.forEach((tatuagem, index) => {
+                    const categoria = tatuagem.categoria;
+                    const imagensCategoria = dados.imagensTatuagens[categoria];
+                    const imagemIndex = index % imagensCategoria.length;
+                    const imagem = imagensCategoria[imagemIndex];
+                    
+                    const cartao = document.createElement('div');
+                    cartao.className = 'cartao-tatuagem fade-in-up';
+                    cartao.style.animationDelay = `${index * 0.1}s`;
+                    cartao.setAttribute('data-categoria', tatuagem.categoria);
+                    
+                    // Criar elemento de imagem com lazy loading
+                    const img = document.createElement('img');
+                    img.src = imagem.url;
+                    img.alt = imagem.titulo;
+                    img.loading = 'lazy';
+                    img.onload = () => {
+                        state.imagensCarregadas++;
+                        if (state.imagensCarregadas === state.totalImagens) {
+                            utils.log('Todas as imagens da galeria carregadas');
+                        }
+                    };
+                    
+                    cartao.innerHTML = `
+                        ${img.outerHTML}
+                        <div class="overlay-tatuagem">
+                            <h4>${imagem.titulo}</h4>
+                            <p>${imagem.descricao}</p>
+                            <small>Categoria: ${tatuagem.categoria.charAt(0).toUpperCase() + tatuagem.categoria.slice(1)}</small>
+                            <div style="margin-top: 10px; font-weight: bold; color: var(--ouro);">
+                                ${utils.formatCurrency(tatuagem.preco)}
+                            </div>
+                            ${tatuagem.popular ? '<span style="background: var(--vermelho); color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.7rem; margin-left: 5px;">POPULAR</span>' : ''}
+                        </div>
+                    `;
+                    
+                    // Evento para abrir lightbox
+                    cartao.addEventListener('click', () => {
+                        galeria.abrirLightbox(imagem.url, imagem.titulo);
+                    });
+                    
+                    elements.gridGaleria.appendChild(cartao);
+                });
+            },
+            
+            configurarFiltros: () => {
+                if (!elements.filtrosGaleria) return;
+                
+                elements.filtrosGaleria.querySelectorAll('.filtro-btn').forEach(botao => {
+                    botao.addEventListener('click', function() {
+                        const filtro = this.getAttribute('data-filtro');
+                        
+                        // Atualizar botão ativo
+                        elements.filtrosGaleria.querySelectorAll('.filtro-btn').forEach(btn => {
+                            btn.classList.remove('ativo');
+                        });
+                        this.classList.add('ativo');
+                        
+                        // Filtrar tatuagens
+                        if (filtro === 'todas') {
+                            galeria.renderizarGaleria(dados.tatuagens);
+                        } else {
+                            const filtradas = dados.tatuagens.filter(t => t.categoria === filtro);
+                            galeria.renderizarGaleria(filtradas);
+                        }
+                    });
+                });
+            },
+            
+            configurarLightbox: () => {
+                if (!elements.lightbox || !elements.lightboxClose) return;
+                
+                // Fechar lightbox
+                elements.lightboxClose.addEventListener('click', () => {
+                    galeria.fecharLightbox();
+                });
+                
+                // Fechar com ESC
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && state.lightboxAberto) {
+                        galeria.fecharLightbox();
+                    }
+                });
+                
+                // Fechar clicando fora
+                elements.lightbox.addEventListener('click', (e) => {
+                    if (e.target === elements.lightbox) {
+                        galeria.fecharLightbox();
+                    }
+                });
+            },
+            
+            abrirLightbox: (src, alt) => {
+                elements.lightboxImage.src = src;
+                elements.lightboxImage.alt = alt;
+                elements.lightbox.classList.add('active');
+                state.lightboxAberto = true;
+                document.body.style.overflow = 'hidden';
+            },
+            
+            fecharLightbox: () => {
+                elements.lightbox.classList.remove('active');
+                state.lightboxAberto = false;
+                document.body.style.overflow = '';
+            }
+        };
+
+        // ========== DEPOIMENTOS ==========
+        const depoimentos = {
+            init: () => {
+                utils.log('Inicializando depoimentos');
+                depoimentos.carregarDepoimentos();
+                depoimentos.configurarControles();
+            },
+            
+            carregarDepoimentos: () => {
+                if (!elements.depoimentoSlide) return;
+                
+                const depoimento = dados.depoimentos[state.depoimentoAtual];
+                elements.depoimentoSlide.innerHTML = `
+                    <div class="depoimento-conteudo">
+                        ${depoimento.texto}
+                    </div>
+                    <div class="depoimento-autor">
+                        <div class="autor-avatar">
+                            <img src="${depoimento.avatar}" alt="${depoimento.nome}" loading="lazy">
+                        </div>
+                        <div>
+                            <h4>${depoimento.nome}</h4>
+                            <p style="color: var(--ouro); font-weight: 600; font-size: 0.9rem;">
+                                ${depoimento.tipo}
+                            </p>
+                            <div class="rating" style="color: var(--ouro);">
+                                ${'★'.repeat(depoimento.rating)}${'☆'.repeat(5 - depoimento.rating)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+            
+            configurarControles: () => {
+                if (!elements.prevDepoimento || !elements.nextDepoimento) return;
+                
+                elements.prevDepoimento.addEventListener('click', () => {
+                    state.depoimentoAtual = (state.depoimentoAtual - 1 + dados.depoimentos.length) % dados.depoimentos.length;
+                    depoimentos.carregarDepoimentos();
+                });
+                
+                elements.nextDepoimento.addEventListener('click', () => {
+                    state.depoimentoAtual = (state.depoimentoAtual + 1) % dados.depoimentos.length;
+                    depoimentos.carregarDepoimentos();
+                });
+                
+                // Auto-rotate
+                setInterval(() => {
+                    state.depoimentoAtual = (state.depoimentoAtual + 1) % dados.depoimentos.length;
+                    depoimentos.carregarDepoimentos();
+                }, 8000);
+            }
+        };
+
+        // ========== CHATBOT ==========
+        const chatbot = {
+            init: () => {
+                utils.log('Inicializando chatbot');
+                
+                // Configurar eventos
+                chatbot.configurarEventos();
+                
+                // Carregar mensagem inicial
+                setTimeout(() => {
+                    chatbot.adicionarMensagemBot('👋 <strong>Olá! Sou o assistente do Santana Tattoo Studio.</strong><br><br>' +
+                        'Posso te ajudar a escolher sua tatuagem e fazer o agendamento!<br><br>' +
+                        'Escolha uma opção digitando o número:<br><br>' +
+                        '1️⃣ - <strong>Ver Catálogo</strong> - Explore nossos designs<br>' +
+                        '2️⃣ - <strong>Agendamento</strong> - Marque sua tatuagem<br>' +
+                        '3️⃣ - <strong>Falar com o Dárcio</strong> - Detalhes e pagamento<br>' +
+                        '4️⃣ - <strong>Localização</strong> - Nosso endereço<br><br>' +
+                        'Digite o número da opção desejada (1, 2, 3 ou 4).');
+                }, 1000);
+            },
+            
+            configurarEventos: () => {
+                // Botão toggle
+                if (elements.chatbotToggle) {
+                    elements.chatbotToggle.addEventListener('click', chatbot.toggle);
+                }
+                
+                // Enviar mensagem
+                if (elements.chatbotSend) {
+                    elements.chatbotSend.addEventListener('click', chatbot.enviarMensagem);
+                }
+                
+                // Enviar com Enter
+                if (elements.chatbotInput) {
+                    elements.chatbotInput.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') {
+                            chatbot.enviarMensagem();
+                        }
+                    });
+                }
+            },
+            
+            toggle: () => {
+                elements.chatbotWindow.classList.toggle('ativo');
+                elements.chatbotToggle.classList.toggle('ativo');
+                state.chatbotAberto = !state.chatbotAberto;
+                
+                if (state.chatbotAberto) {
+                    elements.chatbotInput.focus();
+                }
+            },
+            
+            adicionarMensagemBot: (conteudo) => {
+                const mensagemDiv = document.createElement('div');
+                mensagemDiv.className = 'message bot';
+                mensagemDiv.innerHTML = conteudo;
+                elements.chatbotMessages.appendChild(mensagemDiv);
+                elements.chatbotMessages.scrollTop = elements.chatbotMessages.scrollHeight;
+            },
+            
+            adicionarMensagemUsuario: (conteudo) => {
+                const mensagemDiv = document.createElement('div');
+                mensagemDiv.className = 'message user';
+                mensagemDiv.textContent = conteudo;
+                elements.chatbotMessages.appendChild(mensagemDiv);
+                elements.chatbotMessages.scrollTop = elements.chatbotMessages.scrollHeight;
+            },
+            
+            enviarMensagem: () => {
+                const mensagem = elements.chatbotInput.value.trim();
+                
+                if (mensagem) {
+                    // Adicionar mensagem do usuário
+                    chatbot.adicionarMensagemUsuario(mensagem);
+                    
+                    // Limpar input
+                    elements.chatbotInput.value = '';
+                    
+                    // Processar mensagem
+                    setTimeout(() => {
+                        chatbot.processarMensagem(mensagem.toLowerCase());
+                    }, 500);
+                }
+            },
+            
+            processarMensagem: (mensagem) => {
+                let resposta = '';
+                
+                // Converter a mensagem para minúsculas e remover acentos
+                const msg = mensagem.normalize('NFD').replace(/[\u0300-\u036f]/g, "").toLowerCase();
+                
+                // Menu principal do chatbot
+                if (msg === 'menu' || msg === 'opcoes' || msg === 'opções' || msg === 'ajuda' || msg === 'help') {
+                    resposta = '🎯 <strong>Menu Principal - Santana Tattoo Studio</strong><br><br>' +
+                              'Escolha uma das opções abaixo digitando o número:<br><br>' +
+                              '1️⃣ - <strong>Ver Catálogo</strong> - Explore nossos designs e escolha sua tatuagem<br>' +
+                              '2️⃣ - <strong>Agendamento</strong> - Marque o dia para realizar seu procedimento<br>' +
+                              '3️⃣ - <strong>Falar com o Dárcio</strong> - Acertar pagamento e detalhes da tatuagem<br>' +
+                              '4️⃣ - <strong>Localização</strong> - Ver endereço do estúdio<br><br>' +
+                              'Digite o número da opção desejada (1, 2, 3 ou 4).';
+                }
+                else if (msg === '1' || msg.includes('catalogo') || msg.includes('catálogo') || msg.includes('ver tatuagem')) {
+                    resposta = '🎨 <strong>Catálogo de Tatuagens</strong><br><br>' +
+                              'Confira nossos estilos disponíveis:<br><br>' +
+                              '• <strong>Realismo</strong> - Retratos e imagens detalhadas<br>' +
+                              '• <strong>Tradicional</strong> - Estilo clássico e atemporal<br>' +
+                              '• <strong>Geométrico</strong> - Formas precisas e simétricas<br>' +
+                              '• <strong>Lettering</strong> - Frases e textos artísticos<br><br>' +
+                              'Para ver nosso portfólio completo, visite:<br>' +
+                              '<a href="#galeria" style="color: var(--ouro); text-decoration: underline;">Seção de Galeria do Site</a><br>' +
+                              'ou nosso Instagram: <a href="https://www.instagram.com/santana_tatt0/" target="_blank" style="color: var(--instagram); text-decoration: underline;">@santana_tatt0</a><br><br>' +
+                              'Digite "2" para agendar ou "menu" para voltar ao menu.';
+                }
+                else if (msg === '2' || msg.includes('agendar') || msg.includes('marcar') || msg.includes('agendamento')) {
+                    resposta = '📅 <strong>Agendamento</strong><br><br>' +
+                              'Para agendar sua tatuagem, preciso saber:<br><br>' +
+                              '1. Qual estilo de tatuagem você deseja?<br>' +
+                              '2. Qual parte do corpo?<br>' +
+                              '3. Tamanho aproximado?<br>' +
+                              '4. Tem alguma referência/imagem?<br><br>' +
+                              'Com essas informações, posso te passar os valores e disponibilidade.<br><br>' +
+                              'Ou se preferir, pode enviar direto por WhatsApp:<br>' +
+                              '<a href="https://wa.me/5538998264503?text=Olá Dácio! Gostaria de agendar uma tatuagem." target="_blank" style="color: var(--whatsapp); text-decoration: underline; font-weight: bold;">Clique aqui para agendar pelo WhatsApp</a><br><br>' +
+                              'Digite "3" para falar com o Dárcio ou "menu" para voltar.';
+                }
+                else if (msg === '3' || msg.includes('falar com') || msg.includes('dárcio') || msg.includes('dario')) {
+                    resposta = '👨‍🎨 <strong>Falar com o Dárcio</strong><br><br>' +
+                              'Para conversar diretamente com o Dárcio sobre:<br><br>' +
+                              '• Pagamento e formas de pagamento<br>' +
+                              '• Detalhes específicos da sua tatuagem<br>' +
+                              '• Orçamento personalizado<br>' +
+                              '• Dúvidas sobre o processo<br><br>' +
+                              '<a href="https://wa.me/5538998264503" target="_blank" style="color: var(--whatsapp); text-decoration: underline; font-weight: bold;">Clique aqui para conversar no WhatsApp</a><br><br>' +
+                              'Horário de atendimento:<br>' +
+                              '• Segunda a Sexta: 10h às 19h<br>' +
+                              '• Sábado: 10h às 14h<br><br>' +
+                              'Digite "4" para localização ou "menu" para voltar.';
+                }
+                else if (msg === '4' || msg.includes('local') || msg.includes('onde fica') || msg.includes('endereço')) {
+                    resposta = '📍 <strong>Localização do Estúdio</strong><br><br>' +
+                              '<strong>Santana Tattoo Studio</strong><br>' +
+                              'Rua Cariacica, 35<br>' +
+                              'Bairro Zé Ninguém<br>' +
+                              'Diamantina - MG<br><br>' +
+                              '📱 WhatsApp: (38) 99826-4503<br>' +
+                              '📸 Instagram: @santana_tatt0<br><br>' +
+                              '<a href="https://maps.google.com/?q=Rua+Cariacica+35+Bairro+Zé+Ninguém+Diamantina+MG" target="_blank" style="color: var(--ouro); text-decoration: underline;">Ver no Google Maps</a><br><br>' +
+                              'Digite "menu" para voltar ao menu principal.';
+                }
+                else if (msg.includes('ola') || msg.includes('olá') || msg.includes('oi') || msg.includes('bom dia') || msg.includes('boa tarde') || msg.includes('boa noite')) {
+                    resposta = '👋 <strong>Olá! Sou o assistente do Santana Tattoo Studio.</strong><br><br>' +
+                              'Posso te ajudar com:<br><br>' +
+                              '1️⃣ - <strong>Ver Catálogo</strong> - Explore nossos designs<br>' +
+                              '2️⃣ - <strong>Agendamento</strong> - Marque sua tatuagem<br>' +
+                              '3️⃣ - <strong>Falar com o Dárcio</strong> - Detalhes e pagamento<br>' +
+                              '4️⃣ - <strong>Localização</strong> - Nosso endereço<br><br>' +
+                              'Digite o número da opção desejada (1, 2, 3 ou 4) ou escreva sua pergunta.';
+                }
+                else if (msg.includes('preco') || msg.includes('valor') || msg.includes('quanto custa') || msg.includes('preço')) {
+                    resposta = '💰 <strong>Tabela de Preços:</strong><br><br>' +
+                              '• <strong>Tatuagem Pequena</strong> (até 10cm): R$ 299,90<br>' +
+                              '• <strong>Tatuagem Média</strong> (10-20cm): R$ 499,90<br>' +
+                              '• <strong>Tatuagem Grande</strong> (acima 20cm): R$ 799,90<br>' +
+                              '• <strong>Realismo</strong>: A partir de R$ 999,90<br>' +
+                              '• <strong>Cover-up</strong>: A partir de R$ 599,90<br><br>' +
+                              '💡 <em>Os valores podem variar conforme a complexidade do desenho, local no corpo, cores e detalhes.</em><br><br>' +
+                              'Para um orçamento exato, é necessário agendar uma conversa com o Dárcio. Gostaria de agendar?';
+                }
+                else if (msg.includes('instagram') || msg.includes('fotos') || msg.includes('portfolio') || msg.includes('portfólio') || msg.includes('trabalhos')) {
+                    resposta = '📸 <strong>Portfólio:</strong><br><br>' +
+                              'Confira nosso trabalho no Instagram: <a href="https://www.instagram.com/santana_tatt0/" target="_blank" style="color: var(--instagram); text-decoration: underline; font-weight: bold;">@santana_tatt0</a><br><br>' +
+                              'Lá você encontra diversas tatuagens realizadas, dos mais variados estilos:<br>' +
+                              '• Realismo<br>' +
+                              '• Tradicional<br>' +
+                              '• Geométrico<br>' +
+                              '• Lettering<br>' +
+                              '• E muito mais!<br><br>' +
+                              '👉 <em>Siga-nos para acompanhar as novidades e promoções!</em>';
+                }
+                else if (msg.includes('dacio') || msg.includes('dácio') || msg.includes('artista') || msg.includes('tatuador') || msg.includes('experiencia') || msg.includes('experiência')) {
+                    resposta = '👨‍🎨 <strong>Sobre o Dácio Santana:</strong><br><br>' +
+                              '• Mais de <strong>15 anos de experiência</strong> no mercado<br>' +
+                              '• Especialista em <strong>Realismo, Tradicional, Geométrico e Lettering</strong><br>' +
+                              '• Formado em <strong>Belas Artes</strong><br>' +
+                              '• Atendimento <strong>personalizado</strong> e focado em <strong>qualidade</strong><br><br>' +
+                              '💬 <em>"Minha missão é transformar ideias em arte permanente, com precisão técnica e sensibilidade artística."</em><br><br>' +
+                              'Cada tatuagem é uma obra de arte única e feita sob medida para cada cliente!';
+                }
+                else if (msg.includes('cuidados') || msg.includes('pos') || msg.includes('pós') || msg.includes('cicatrizacao') || msg.includes('cicatrização') || msg.includes('curativo')) {
+                    resposta = '🩹 <strong>Cuidados Pós-Tatuagem:</strong><br><br>' +
+                              '1. Mantenha o curativo pelo tempo indicado pelo tatuador (geralmente 2-4 horas)<br>' +
+                              '2. Lave suavemente com água e sabão neutro<br>' +
+                              '3. Aplique a pomada recomendada 2-3 vezes ao dia<br>' +
+                              '4. Evite exposição ao sol, piscina e mar por pelo menos 15 dias<br>' +
+                              '5. Não coce ou arranque as casquinhas<br>' +
+                              '6. Hidrate a pele regularmente<br><br>' +
+                              '📋 <em>Todos os clientes recebem instruções detalhadas após a sessão.</em>';
+                }
+                else if (msg.includes('duvida') || msg.includes('dúvida') || msg.includes('frequente') || msg.includes('pergunta')) {
+                    resposta = '❓ <strong>Dúvidas Frequentes:</strong><br><br>' +
+                              '<strong>1. Quanto tempo demora uma tatuagem?</strong><br>' +
+                              'Depende do tamanho e complexidade. Pequenas: 1-3h, Médias: 3-6h, Grandes: várias sessões.<br><br>' +
+                              '<strong>2. Dói muito?</strong><br>' +
+                              'A dor varia conforme local e tolerância. Áreas mais sensíveis: costelas, cabeça, pés.<br><br>' +
+                              '<strong>3. Precisa de agendamento?</strong><br>' +
+                              'Sim, todos os atendimentos são com hora marcada.<br><br>' +
+                              '<strong>4. Aceita cartão?</strong><br>' +
+                              'Aceitamos cartão de crédito, débito, PIX e dinheiro.<br><br>' +
+                              '<em>Tem alguma dúvida específica? É só perguntar!</em>';
+                }
+                else {
+                    resposta = '🤔 <strong>Desculpe, não entendi completamente sua pergunta.</strong><br><br>' +
+                              'Posso te ajudar com:<br>' +
+                              '• 🏷️ Preços e valores<br>' +
+                              '• 📅 Agendamentos e horários<br>' +
+                              '• 📍 Localização do estúdio<br>' +
+                              '• 🎨 Portfólio e estilos de tatuagem<br>' +
+                              '• 👨‍🎨 Informações sobre o artista<br>' +
+                              '• 🩹 Cuidados pós-tatuagem<br>' +
+                              '• ❓ Dúvidas frequentes<br><br>' +
+                              'Ou digite "menu" para ver todas as opções disponíveis.';
+                }
+                
+                chatbot.adicionarMensagemBot(resposta);
+            }
+        };
+
+        // ========== SISTEMA PRINCIPAL ==========
+        const main = {
+            init: () => {
+                utils.log('Inicializando sistema principal');
+                
+                // Inicializar módulos
+                navigation.init();
+                galeria.init();
+                depoimentos.init();
+                chatbot.init();
+                
+                // Configurar lazy loading
+                if (config.lazyLoad && typeof LazyLoad !== 'undefined') {
+                    new LazyLoad({
+                        elements_selector: "[loading='lazy']",
+                        threshold: 100
+                    });
+                }
+            }
+        };
+
+        // ========== INICIALIZAÇÃO DO SISTEMA ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            utils.log('DOM Carregado');
+            
+            // Iniciar preloader
+            preloader.init();
+        });
+
+        // ========== TRATAMENTO DE ERROS ==========
+        window.addEventListener('error', (e) => {
+            console.error('Erro não tratado:', e.error);
+            utils.showToast('Ocorreu um erro. Por favor, recarregue a página.', 'error');
+        });
+
+        window.addEventListener('unhandledrejection', (e) => {
+            console.error('Promise rejeitada:', e.reason);
+            utils.showToast('Erro no sistema. Tente novamente.', 'error');
+        });
+    </script>

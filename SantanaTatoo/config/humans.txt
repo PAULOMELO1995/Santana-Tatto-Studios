@@ -1,0 +1,13 @@
+/* TEAM */
+    Developer: Seu Nome / Empresa
+    Contact: seuemail@exemplo.com
+    Twitter: @seutwitter
+
+/* THANKS */
+    Dácio Santana – Artista Tatuador
+    Clientes que confiam no nosso trabalho
+
+/* SITE */
+    Last update: 2025
+    Standards: HTML5, CSS3, jQuery
+    Components: Font Awesome, Google Fonts, Unsplash
